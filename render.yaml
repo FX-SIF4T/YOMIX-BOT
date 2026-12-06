@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: yomix-extension-market-bot
+    runtime: docker
+    plan: free
+    dockerfilePath: yomix-bot/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: off
+    healthCheckPath: /health
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_ADMIN_ID
+        sync: false
+      - key: YOMIX_GITHUB_TOKEN
+        sync: false
+      - key: DATA_REPOSITORY
+        value: FX-SIF4T/YOMIX-EXTENSIONS
+      - key: UPDATE_INTERVAL_DAYS
+        value: "3"
