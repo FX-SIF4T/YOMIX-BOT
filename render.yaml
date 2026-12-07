@@ -3,7 +3,7 @@ services:
     name: yomix-extension-market-bot
     runtime: docker
     plan: free
-    dockerfilePath: yomix-bot/Dockerfile
+    dockerfilePath: Dockerfile
     dockerContext: .
     autoDeployTrigger: off
     healthCheckPath: /health
