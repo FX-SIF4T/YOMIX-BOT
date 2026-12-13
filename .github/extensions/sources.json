@@ -1,5 +1,5 @@
 {
-  "_comment": "Extension Market sources. 'repositories' are curated (files verified and mirrored to FX-SIF4T/YOMIX-EXTENSIONS). Production sets CURATED_ONLY=1 so app installs from its own public data repo; community/discovery is disabled there. 'seeds' and 'blocked' apply to non-production discovery builds. NSFW extensions are always skipped. Rebuilt every 3 days by .github/workflows/extension-market.yml.",
+  "_comment": "Curated MIT/GPL-3.0 sources are mirrored to FX-SIF4T/YOMIX-EXTENSIONS with verbatim license texts. externalRepositories adds the rest of the Yumeiro catalog but leaves those packages at their original publisher URLs. Production uses CURATED_ONLY=0, COMMUNITY=0 and DISCOVERY=0 so only these 96 sources are loaded; every package passes health/security vetting.",
   "limits": {
     "maxFileBytes": 15728640,
     "maxPerRepo": 250,
@@ -7,11 +7,632 @@
   },
   "repositories": [
     {
-      "url": "https://raw.githubusercontent.com/Luna712/Luna712-CloudStream-Extensions/master/repo.json",
-      "github": "Luna712/Luna712-CloudStream-Extensions",
-      "note": "Internet Archive (public-domain films, TV, cartoons) and Dailymotion"
+      "url": "https://raw.githubusercontent.com/CakesTwix/cloudstream-extensions-uk/master/repo.json",
+      "github": "CakesTwix/cloudstream-extensions-uk",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/CakesTwix/cloudstream-extensions-uk/blob/master/LICENSE",
+        "file": ".github/extensions/licenses/cakestwix--cloudstream-extensions-uk.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/repo.json",
+      "github": "F0Rextasy/bigbullapp-cs",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared MIT license.",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/F0Rextasy/bigbullapp-cs/blob/master/LICENSE",
+        "file": ".github/extensions/licenses/f0rextasy--bigbullapp-cs.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Gian-Fr/ItalianProvider/builds/repo.json",
+      "github": "Gian-Fr/ItalianProvider",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/Gian-Fr/ItalianProvider/blob/master/LICENSE",
+        "file": ".github/extensions/licenses/gian-fr--italianprovider.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/rockhero1234/cinephile/builds/repo.json",
+      "github": "rockhero1234/cinephile",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/rockhero1234/cinephile/blob/master/LICENSE.txt",
+        "file": ".github/extensions/licenses/rockhero1234--cinephile.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/techtanic/SkillShare-Repo/builds/repo.json",
+      "github": "techtanic/SkillShare-Repo",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/techtanic/SkillShare-Repo/blob/master/LICENSE",
+        "file": ".github/extensions/licenses/techtanic--skillshare-repo.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dipender98/Indflix/main/repo.json",
+      "github": "dipender98/Indflix",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/dipender98/Indflix/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/dipender98--indflix.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/FlummoxGamer/FLUMMOX-Repo/builds/repo.json",
+      "github": "FlummoxGamer/FLUMMOX-Repo",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/FlummoxGamer/FLUMMOX-Repo/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/flummoxgamer--flummox-repo.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/errorcode26/Ayu-CloudStream-Games/builds/repo.json",
+      "github": "errorcode26/Ayu-CloudStream-Games",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/errorcode26/Ayu-CloudStream-Games/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/errorcode26--ayu-cloudstream-games.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Mamun015/mamun015-cloudstream-bdix/master/repo.json",
+      "github": "Mamun015/mamun015-cloudstream-bdix",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/Mamun015/mamun015-cloudstream-bdix/blob/master/LICENSE",
+        "file": ".github/extensions/licenses/mamun015--mamun015-cloudstream-bdix.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/animesfhd/cloudstream-extensions/main/builds/repo.json",
+      "github": "animesfhd/cloudstream-extensions",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared MIT license.",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/animesfhd/cloudstream-extensions/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/animesfhd--cloudstream-extensions.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/asm0d3usx/cloudx-v2/builds/repo.json",
+      "github": "asm0d3usx/cloudx-v2",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared MIT license.",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Asm0d3usX/CloudX-V2/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/asm0d3usx--cloudx-v2.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wiojelt/turksinema/main/repo.json",
+      "github": "wiojelt/turksinema",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/Wiojelt/TurkSinema/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/wiojelt--turksinema.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wiojelt/turkspor/main/repo.json",
+      "github": "wiojelt/turkspor",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/Wiojelt/TurkSpor/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/wiojelt--turkspor.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sad25kag/betbetmiro-extension/master/repo.json",
+      "github": "sad25kag/betbetmiro-extension",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared MIT license.",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/sad25kag/BetbetMiro-Extension/blob/Welcome/LICENSE",
+        "file": ".github/extensions/licenses/sad25kag--betbetmiro-extension.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/saloo1575/saloorepo/main/repo.json",
+      "github": "saloo1575/saloorepo",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared MIT license.",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Saloo1575/SalooRepo/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/saloo1575--saloorepo.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ripplay/cloudstream-repo/main/repo.json",
+      "github": "ripplay/cloudstream-repo",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/Ripplay/cloudstream-repo/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/ripplay--cloudstream-repo.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/neoser1984/neowatch/main/repo.json",
+      "github": "neoser1984/neowatch",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/neoser1984/neowatch/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/neoser1984--neowatch.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/yunus60/cloudstream-providers/main/repo.json",
+      "github": "yunus60/cloudstream-providers",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared MIT license.",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/yunus60/cloudstream-providers/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/yunus60--cloudstream-providers.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/joetinnyspace/cloudstream-extensions-hexated/main/repo.json",
+      "github": "joetinnyspace/cloudstream-extensions-hexated",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/JoeTinnySpace/cloudstream-extensions-hexated/blob/main/LICENSE.md",
+        "file": ".github/extensions/licenses/joetinnyspace--cloudstream-extensions-hexated.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/senkuboy0-cyber/anime-dekho/main/repo.json",
+      "github": "senkuboy0-cyber/anime-dekho",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared MIT license.",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/senkuboy0-cyber/Anime-Dekho/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/senkuboy0-cyber--anime-dekho.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/safakstream/safakstream-extensions/main/repo.json",
+      "github": "safakstream/safakstream-extensions",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/SafakStream/SafakStream-Extensions/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/safakstream--safakstream-extensions.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/khfix/cloudstream-new-extensions/master/repo.json",
+      "github": "khfix/cloudstream-new-extensions",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/khfix/cloudstream-new-extensions/blob/master/LICENSE",
+        "file": ".github/extensions/licenses/khfix--cloudstream-new-extensions.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/galipgokalp/tv-cloudstream/master/repo.json",
+      "github": "galipgokalp/tv-cloudstream",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/galipgokalp/tv-cloudstream/blob/master/LICENSE",
+        "file": ".github/extensions/licenses/galipgokalp--tv-cloudstream.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wiojelt/wiokids/main/repo.json",
+      "github": "wiojelt/wiokids",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/Wiojelt/WioKids/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/wiojelt--wiokids.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cugucugu/mixue/main/repo.json",
+      "github": "cugucugu/mixue",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/cugucugu/mixue/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/cugucugu--mixue.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lxnhere/cloudstream-ruua-extensions/master/repo.json",
+      "github": "lxnhere/cloudstream-ruua-extensions",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/lxnhere/cloudstream-ruua-extensions/blob/master/LICENSE",
+        "file": ".github/extensions/licenses/lxnhere--cloudstream-ruua-extensions.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wizdier/wizdier-cloudstreamrepo-builds/main/repo.json",
+      "github": "wizdier/wizdier-cloudstreamrepo-builds",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/Wizdier/Wizdier-CloudstreamRepo-Builds/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/wizdier--wizdier-cloudstreamrepo-builds.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mehmet0303-g/cloudstream-extensions-multilingual/builds/repo.json",
+      "github": "mehmet0303-g/cloudstream-extensions-multilingual",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared GPL-3.0 license.",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/mehmet0303-g/cloudstream-extensions-multilingual/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/mehmet0303-g--cloudstream-extensions-multilingual.txt"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/senkuboy0-cyber/flixverse/main/repo.json",
+      "github": "senkuboy0-cyber/flixverse",
+      "note": "Imported from Yumeiro's published extension catalog (2026-12-11T10:14:56Z); GitHub-declared MIT license.",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/senkuboy0-cyber/FlixVerse/blob/main/LICENSE",
+        "file": ".github/extensions/licenses/senkuboy0-cyber--flixverse.txt"
+      }
     }
   ],
   "seeds": [],
-  "blocked": []
+  "blocked": [],
+  "upstreamCatalog": "https://raw.githubusercontent.com/siamform/yumeiro/extensions/index.json",
+  "upstreamGenerated": "2026-12-11T10:14:56Z",
+  "externalRepositories": [
+    {
+      "url": "https://raw.githubusercontent.com/Luna712/Luna712-CloudStream-Extensions/master/repo.json",
+      "github": "Luna712/Luna712-CloudStream-Extensions",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/builds/repo.json",
+      "github": "phisher98/cloudstream-extensions-phisher",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/CNC.json",
+      "github": "NivinCNC/CNCVerse-Cloud-Stream-Extension",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/recloudstream/extensions/master/repo.json",
+      "github": "recloudstream/extensions",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/self-similarity/MegaRepo/builds/repo.json",
+      "github": "self-similarity/MegaRepo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SaurabhKaperwan/CSX/builds/CS.json",
+      "github": "SaurabhKaperwan/CSX",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Abodabodd/re-3arabi/main/repo.json",
+      "github": "Abodabodd/re-3arabi",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/doGior/doGiorsHadEnough/builds/repo.json",
+      "github": "doGior/doGiorsHadEnough",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/saimuelbr/saimuelrepo/main/builds/repo.json",
+      "github": "saimuelbr/saimuelrepo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/master/repo.json",
+      "github": "redowan99/Redowan-CloudStream",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Bnyro/GermanProviders/master/repo.json",
+      "github": "Bnyro/GermanProviders",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kraptor123/cs-Karma/master/repo.json",
+      "github": "Kraptor123/cs-Karma",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json",
+      "github": "TeKuma25/IndoStream",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/builds/repo.json",
+      "github": "DieGon7771/ItaliaInStreaming",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/redblacker8/storm-ext/builds/repo.json",
+      "github": "redblacker8/storm-ext",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/KSHITIJ8473/raghav/builds/repo.json",
+      "github": "KSHITIJ8473/raghav",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RVRBEAST76/allforu-repo/builds/repo.json",
+      "github": "RVRBEAST76/allforu-repo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Reflex755/ReflexRepo/builds/repo.json",
+      "github": "Reflex755/ReflexRepo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Faisal0786/Desi/main/repo.json",
+      "github": "Faisal0786/Desi",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kotlinsyd/plaviohd/builds/repo.json",
+      "github": "kotlinsyd/plaviohd",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mouradchaouche/cloudstream-frenchrepo/main/repo.json",
+      "github": "mouradchaouche/cloudstream-frenchrepo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/med1245/cartoonyrepo/builds/repo.json",
+      "github": "med1245/cartoonyrepo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sagemoon1996/cloudstream-repo/builds/repo.json",
+      "github": "sagemoon1996/cloudstream-repo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://git.disroot.org/ayza/FStream/raw/branch/main/repo.json",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://gitlab.com/tearrs/cloudstream-vietnamese/-/raw/main/repo.json",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/yorik100/Cloudstream/builds/repo.json",
+      "github": "yorik100/Cloudstream",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://cs.eclipsia.dpdns.org/repo.json",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://github.com/aslafy-z/cloudstream-plugins/releases/download/catalog-stable/repo.json",
+      "github": "aslafy-z/cloudstream-plugins",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sealinwater/north/builds/repo.json",
+      "github": "sealinwater/north",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hatsunemikuuwu/animex/master/repo.json",
+      "github": "hatsunemikuuwu/animex",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blackhope01/cloudstream-plugins/main/repo.json",
+      "github": "blackhope01/cloudstream-plugins",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ramailo1/arprov/main/repo.json",
+      "github": "ramailo1/arprov",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/byimam2nd/oce/master/repo.json",
+      "github": "byimam2nd/oce",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/manitux-app/cs-plugins/main/repo.json",
+      "github": "manitux-app/cs-plugins",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/niloy-sarker/niloy-cloudstream/master/repo.json",
+      "github": "niloy-sarker/niloy-cloudstream",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anisector/anz/main/repo.json",
+      "github": "anisector/anz",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/baristomruk-max/btvault/main/repo.json",
+      "github": "baristomruk-max/btvault",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fabiano2503/astra-cloudstream/builds/repo.json",
+      "github": "fabiano2503/astra-cloudstream",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arranoust/miraiext-cloudstream/builds/repo.json",
+      "github": "arranoust/miraiext-cloudstream",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zivalez/zvlzplay/builds/repo.json",
+      "github": "zivalez/zvlzplay",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+      "github": "admknight/cloudstreamextensions",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mohirufy/hirostream/builds/repo.json",
+      "github": "mohirufy/hirostream",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahmadbhaqi/indochannel/builds/repo.json",
+      "github": "ahmadbhaqi/indochannel",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/codegeasse1/codegeasse-cloudstream-repos/builds/repo.json",
+      "github": "codegeasse1/codegeasse-cloudstream-repos",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrxtron/cloudstream-extension/builds/repo.json",
+      "github": "mrxtron/cloudstream-extension",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/suryansh4567/katmoviehd-cs/main/repo.json",
+      "github": "suryansh4567/katmoviehd-cs",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/xr3ed/xr3ed-repo/builds/repo.json",
+      "github": "xr3ed/xr3ed-repo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/crafteraadarsh/vibemax/main/repo.json",
+      "github": "crafteraadarsh/vibemax",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lumusi/daddylive-cloudstream/main/repo.json",
+      "github": "lumusi/daddylive-cloudstream",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mohamed-elmasry17/my-cloudstream-repo/main/repo.json",
+      "github": "mohamed-elmasry17/my-cloudstream-repo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/latrixz/cloudstream-asian/code/repo.json",
+      "github": "latrixz/cloudstream-asian",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sudikama/tukustream-repo/builds/repo.json",
+      "github": "sudikama/tukustream-repo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/techmind09/sturdyfishstick/main/repo.json",
+      "github": "techmind09/sturdyfishstick",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/chococooper/cloudstream-repo/master/repo.json",
+      "github": "chococooper/cloudstream-repo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/salmanbappi/cloudstream-extensions/main/repo.json",
+      "github": "salmanbappi/cloudstream-extensions",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aminsiddika/aio-hentai/main/repo.json",
+      "github": "aminsiddika/aio-hentai",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/alyabroudy1/abu-repo/main/repo.json",
+      "github": "alyabroudy1/abu-repo",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sleepyadn/my-cloudstream-extensions/main/repo.json",
+      "github": "sleepyadn/my-cloudstream-extensions",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/safarxe/cloudstream/main/repo.json",
+      "github": "safarxe/cloudstream",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/msujoy149/movie-flick/main/repo.json",
+      "github": "msujoy149/movie-flick",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nropvox/cloudstream-extensions-nropvox/builds/repo.json",
+      "github": "nropvox/cloudstream-extensions-nropvox",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ouor/cloudstream-chzzk/master/repo.json",
+      "github": "ouor/cloudstream-chzzk",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stanpx/rt-addon/main/repo.json",
+      "github": "stanpx/rt-addon",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/techmind09/hungrysturdy/main/repo.json",
+      "github": "techmind09/hungrysturdy",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kim20598/cloudstream-extensions-test/builds/repo.json",
+      "github": "kim20598/cloudstream-extensions-test",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hussienessam04/cloudstream-extensions/main/repo.json",
+      "github": "hussienessam04/cloudstream-extensions",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tigre9725/latino/main/repo.json",
+      "github": "tigre9725/latino",
+      "note": "Listed in Yumeiro's published catalog; package remains at the original publisher URL. License not verified for redistribution."
+    }
+  ]
 }

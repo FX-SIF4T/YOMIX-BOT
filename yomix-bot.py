@@ -41,6 +41,9 @@ def telegram_call(method: str, payload: dict[str, Any]) -> dict[str, Any]:
     try:
         with urllib.request.urlopen(req, timeout=40) as response:
             result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        # Never log the request URL: Telegram bot URLs contain the bot token.
+        raise RuntimeError(f"Telegram API request failed (HTTP {exc.code})") from None
     except Exception as exc:
         # Do not log the request URL: Telegram bot URLs contain the bot token.
         raise RuntimeError(f"Telegram API request failed ({type(exc).__name__})") from None
@@ -83,9 +86,15 @@ def is_update_due() -> bool:
 
 def clean_child_env() -> dict[str, str]:
     env = os.environ.copy()
-    for key in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_ADMIN_ID", "YOMIX_GITHUB_TOKEN"):
+    for key in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_ADMIN_ID", "YOMIX_GITHUB_TOKEN", "GITHUB_TOKEN"):
         env.pop(key, None)
-    env.update({"DATA_REPOSITORY": DATA_REPOSITORY, "CURATED_ONLY": "1", "DISCOVERY": "0"})
+    env.update({
+        "DATA_REPOSITORY": DATA_REPOSITORY,
+        "CURATED_ONLY": "0",
+        "COMMUNITY": "0",
+        "DISCOVERY": "0",
+        "CODE_SEARCH": "0",
+    })
     return env
 
 
@@ -116,13 +125,27 @@ def publish_market() -> dict[str, Any]:
 
         index_path = out / "index.json"
         index = json.loads(index_path.read_text(encoding="utf-8"))
-        if not index.get("extensions"):
+        if not isinstance(index, dict) or not isinstance(index.get("extensions"), list) or not index["extensions"]:
             raise RuntimeError("Builder produced no installable extensions; refusing to publish")
+        if not isinstance(index.get("repositories"), list) or not index["repositories"]:
+            raise RuntimeError("Builder produced no repositories; refusing to publish")
+        if index.get("repo") != DATA_REPOSITORY or index.get("branch") != "extensions":
+            raise RuntimeError("Builder output targets an unexpected repository or branch; refusing to publish")
+
+        previous = published_index()
+        if previous:
+            old_extensions = previous.get("extensions", [])
+            old_repositories = previous.get("repositories", [])
+            if len(index["extensions"]) < max(1, len(old_extensions) // 2):
+                raise RuntimeError("Catalog lost more than half its previous entries; refusing to publish")
+            if len(index["repositories"]) < max(1, len(old_repositories) // 2):
+                raise RuntimeError("Catalog lost more than half its previous repositories; refusing to publish")
 
         (out / "README.md").write_text(
-            "# Extension Market (auto-generated)\n\n"
-            "Built by the YOMIX Telegram publisher from curated sources. `files/` contains verified "
-            "mirrored CloudStream packages; `index.json` is the catalog used by YOMIX. Do not edit by hand.\n",
+            "# YOMIX Extension Market (auto-generated)\n\n"
+            "Built from the YOMIX hybrid source allowlist. Licensed curated packages are mirrored "
+            "with source license texts under `licenses/`; other packages remain at publisher URLs. "
+            "`index.json` is the catalog consumed by YOMIX. Do not edit by hand.\n",
             encoding="utf-8",
         )
         git_dir = out / ".git"
@@ -169,9 +192,12 @@ def launch_update(chat_id: int | str, *, automatic: bool = False) -> bool:
         try:
             send_message(chat_id, "YOMIX Extension Market update শুরু হয়েছে।")
             index = publish_market()
+            extensions = index.get("extensions", [])
+            unique = sum(1 for item in extensions if item.get("primary"))
             send_message(
                 chat_id,
-                f"Update সফল। Installable extension: {len(index.get('extensions', []))}.\n"
+                f"Update সফল। Repository: {len(index.get('repositories', []))}.\n"
+                f"Extension entries: {len(extensions)} (unique: {unique}).\n"
                 f"Generated: {index.get('generated', 'unknown')}",
             )
         except Exception as exc:
@@ -191,10 +217,13 @@ def format_status() -> str:
         last_line = "সর্বশেষ index পড়া যায়নি; schedule চালু হলে প্রথম build হবে।"
     else:
         next_run = generated + UPDATE_INTERVAL
+        extensions = index.get("extensions", [])
+        unique = sum(1 for item in extensions if item.get("primary"))
         last_line = (
             f"সর্বশেষ publish: {generated:%Y-%m-%d %H:%M UTC}\n"
             f"পরবর্তী auto-check: {next_run:%Y-%m-%d %H:%M UTC}\n"
-            f"তালিকায় extension: {len(index.get('extensions', []))}"
+            f"তালিকায় repository: {len(index.get('repositories', []))}\n"
+            f"Extension entries: {len(extensions)} (unique: {unique})"
         )
     running = "চলছে" if BUILD_LOCK.locked() else "চলছে না"
     return f"YOMIX publisher status\nBuild: {running}\n{last_line}"

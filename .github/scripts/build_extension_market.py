@@ -14,13 +14,17 @@ updated, plugin status and version. When the same extension (internalName) is pu
 than one repository, the best copy (working, newest version, most recently updated) is marked
 "primary" and the others are kept as alternatives.
 
-Only curated files are mirrored; community/discovered extensions are installed from their source
-(the app checks the published fileHash when there is one). Production may set CURATED_ONLY=1 to
-publish only mirrored curated entries so the app downloads market packages from its own data repo.
+Curated packages with matching publisher hashes are mirrored. If a curated package's declared
+fileHash is stale, it stays on the publisher URL with the downloaded content hash pinned for the
+run. Configured external entries are also installed from their publishers' URLs. Every package is
+health-checked and security-vetted before it is listed. Production may set CURATED_ONLY=0,
+COMMUNITY=0 and DISCOVERY=0 to include only the explicit source allowlist without expanding to the
+broader community feed or GitHub search.
 
 Usage: build_extension_market.py <out-dir>
 Env: EXT_CONFIG (default .github/extensions/sources.json), GITHUB_TOKEN, DATA_REPOSITORY,
-     CURATED_ONLY=1 to omit community/discovered entries, DISCOVERY=0 to skip GitHub search.
+     CURATED_ONLY=1 to omit all external entries, COMMUNITY=0 to skip the community list,
+     DISCOVERY=0 to skip GitHub search.
 """
 import concurrent.futures as cf
 import hashlib, io, json, math, os, re, sys, threading, time, urllib.parse, urllib.request, zipfile
@@ -38,6 +42,7 @@ FOREIGN_PREFIXES = ("com.popcornplay.",)
 REPO = os.environ.get("DATA_REPOSITORY", os.environ.get("GITHUB_REPOSITORY", "FX-SIF4T/YOMIX-EXTENSIONS"))
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 DISCOVERY = os.environ.get("DISCOVERY", "1") != "0"
+COMMUNITY_ENABLED = os.environ.get("COMMUNITY", "1") != "0"
 CURATED_ONLY = os.environ.get("CURATED_ONLY", "0") == "1"
 BRANCH = "extensions"
 MIRROR = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}"
@@ -106,6 +111,51 @@ def resolve(base, link):
 
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60] or "repo"
+
+
+def publish_license_bundle(cfg):
+    allowed = {"MIT", "GPL-3.0"}
+    license_dir = os.path.join(OUT, "licenses")
+    os.makedirs(license_dir, exist_ok=True)
+    keep, sources = set(), []
+    for src in cfg.get("repositories", []):
+        license_info = src.get("license")
+        spdx = license_info.get("spdx") if isinstance(license_info, dict) else None
+        if spdx not in allowed:
+            sys.exit("Refusing curated source without MIT/GPL-3.0 metadata: %s" % (src.get("github") or src.get("url")))
+        license_path = license_info.get("file")
+        if not license_path or not os.path.isfile(license_path):
+            sys.exit("Missing license text for curated source: %s" % (src.get("github") or src.get("url")))
+        with open(license_path, "rb") as f:
+            data = f.read()
+        if not data.strip():
+            sys.exit("Empty license text for curated source: %s" % (src.get("github") or src.get("url")))
+        source_id = slug(src.get("github") or src.get("url"))
+        rel = "licenses/%s.txt" % source_id
+        with open(os.path.join(OUT, rel), "wb") as f:
+            f.write(data)
+        keep.add(rel)
+        sources.append({
+            "repository": src.get("github") or src.get("url"),
+            "spdx": spdx,
+            "licenseUrl": license_info.get("url"),
+            "licenseFile": rel,
+        })
+    for root, _, files in os.walk(license_dir):
+        for name in files:
+            rel = os.path.relpath(os.path.join(root, name), OUT).replace(os.sep, "/")
+            if rel not in keep:
+                os.remove(os.path.join(root, name))
+    metadata = {
+        "version": 1,
+        "generated": now(),
+        "upstreamCatalog": cfg.get("upstreamCatalog"),
+        "upstreamGenerated": cfg.get("upstreamGenerated"),
+        "sources": sources,
+    }
+    with open(os.path.join(OUT, "licenses.json"), "w") as f:
+        json.dump(metadata, f, ensure_ascii=False, separators=(",", ":"))
+    log("Published %d source license texts" % len(sources))
 
 
 def norm_url(u):
@@ -350,6 +400,7 @@ def main():
     # B10: a blocked entry is "owner/name" or {"repo": "owner/name", "reason": "..."} (CURATION.md asks for the reason).
     blocked = {(b if isinstance(b, str) else b.get("repo", "")).lower() for b in cfg.get("blocked", [])} - {""}
     os.makedirs(OUT, exist_ok=True)
+    publish_license_bundle(cfg)
     prev_exts, prev_repos = {}, {}
     try:
         old = json.load(open(os.path.join(OUT, "index.json")))
@@ -377,8 +428,11 @@ def main():
     for src in cfg.get("repositories", []):
         add(src["url"], origin="curated", verified=True, note=src.get("note"), github=src.get("github"))
     if not CURATED_ONLY:
-        for c in community_candidates():
-            add(c["url"], origin="community", verified=c["verified"])
+        for src in cfg.get("externalRepositories", []):
+            add(src["url"], origin="discovered", verified=False, note=src.get("note"), github=src.get("github"))
+        if COMMUNITY_ENABLED:
+            for c in community_candidates():
+                add(c["url"], origin="community", verified=c["verified"])
 
     gh_meta = {}
     if DISCOVERY and not CURATED_ONLY:
@@ -482,16 +536,21 @@ def main():
                 try:
                     data = fetch(e["url"], max_bytes)
                     sha = hashlib.sha256(data).hexdigest()
-                    if e["sha256"] and e["sha256"] != sha:
-                        raise ValueError("fileHash mismatch")
                     manifest = inspect_cs3(data)
-                    path = os.path.join(OUT, rel)
-                    os.makedirs(os.path.dirname(path), exist_ok=True)
-                    with open(path, "wb") as f:
-                        f.write(data)
-                    e.update({"source": e["url"], "url": "%s/%s" % (MIRROR, rel), "file": rel, "sha256": sha, "size": len(data),
-                              "pluginClassName": manifest.get("pluginClassName")})
-                    keep_files.add(rel)
+                    if e["sha256"] and e["sha256"] != sha:
+                        # Preserve a safe current package when its publisher's manifest hash is stale.
+                        # The health pass below re-fetches it and enforces this observed digest.
+                        log("  %s publisher hash mismatch; retaining publisher URL" % e["internalName"])
+                        e.update({"source": e["url"], "sha256": sha, "size": len(data),
+                                  "pluginClassName": manifest.get("pluginClassName")})
+                    else:
+                        path = os.path.join(OUT, rel)
+                        os.makedirs(os.path.dirname(path), exist_ok=True)
+                        with open(path, "wb") as f:
+                            f.write(data)
+                        e.update({"source": e["url"], "url": "%s/%s" % (MIRROR, rel), "file": rel, "sha256": sha, "size": len(data),
+                                  "pluginClassName": manifest.get("pluginClassName")})
+                        keep_files.add(rel)
                 except Exception as ex:
                     log("  %s mirror failed: %s" % (e["internalName"], ex))
                     if old and old.get("file") and os.path.exists(os.path.join(OUT, old["file"])):

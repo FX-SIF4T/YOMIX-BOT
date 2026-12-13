@@ -1,11 +1,12 @@
 services:
   - type: web
-    name: yomix-extension-market-bot
+    name: YOMIX-BOT
     runtime: docker
     plan: free
+    region: oregon
     dockerfilePath: Dockerfile
     dockerContext: .
-    autoDeployTrigger: off
+    autoDeployTrigger: commit
     healthCheckPath: /health
     envVars:
       - key: TELEGRAM_BOT_TOKEN
