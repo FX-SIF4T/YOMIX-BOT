@@ -145,12 +145,10 @@ def publish_license_bundle(cfg):
         for name in files:
             rel = os.path.relpath(os.path.join(root, name), OUT).replace(os.sep, "/")
             if rel not in keep:
-                os.remove(os.path.join(root, name))
+                os.remove(os.path.join(OUT, name))
     metadata = {
         "version": 1,
         "generated": now(),
-        "upstreamCatalog": cfg.get("upstreamCatalog"),
-        "upstreamGenerated": cfg.get("upstreamGenerated"),
         "sources": sources,
     }
     with open(os.path.join(OUT, "licenses.json"), "w") as f:
